@@ -1,0 +1,14 @@
+.vscode/**
+.vscode-test/**
+src/**
+**/*.ts
+**/*.map
+.gitignore
+**/tsconfig.json
+.claude/**
+.zcf/**
+.spec-workflow/**
+**/.git/**
+.venv/**
+.idea/**
+node_modules/**

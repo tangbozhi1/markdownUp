@@ -1,0 +1,76 @@
+{
+  "name": "markdownup",
+  "displayName": "MarkdownUp - Markdown 预览助手",
+  "description": "Markdown 预览 + 富文本复制，支持 Mermaid/ECharts 图表，可直接粘贴到语雀、飞书、CSDN 等平台",
+  "version": "0.1.0",
+  "publisher": "your-publisher-name",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "markdown",
+    "preview",
+    "copy",
+    "paste",
+    "mermaid",
+    "echarts",
+    "图表",
+    "语雀",
+    "飞书",
+    "csdn"
+  ],
+  "homepage": "https://github.com/yourusername/markdownup",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/markdownup"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/markdownup/issues"
+  },
+  "activationEvents": [
+    "onCommand:markdownup.preview"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "markdownup.preview",
+        "title": "MarkdownUp: 打开预览",
+        "category": "MarkdownUp"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "markdownup.preview",
+          "when": "resourceExtname == .md || resourceExtname == .html",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "markdownup.preview",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {}
+}
